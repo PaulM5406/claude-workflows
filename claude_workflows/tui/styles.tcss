@@ -1,0 +1,359 @@
+/* Charm-inspired styling for Claude Workflows TUI */
+
+/* Color variables matching Charm aesthetic */
+$primary: #7C3AED;
+$primary-lighten-1: #8B5CF6;
+$primary-darken-1: #6D28D9;
+$secondary: #06B6D4;
+$accent: #EC4899;
+$success: #10B981;
+$warning: #F59E0B;
+$error: #EF4444;
+$surface: #1E1E2E;
+$surface-lighten-1: #313244;
+$surface-lighten-2: #45475A;
+$text: #CDD6F4;
+$text-muted: #6C7086;
+
+/* Global app styling */
+Screen {
+    background: $surface;
+}
+
+/* Header styling */
+WorkflowHeader {
+    dock: top;
+    height: 5;
+    background: $primary-darken-1;
+    border-bottom: tall $primary;
+    padding: 1 2;
+}
+
+WorkflowHeader .title {
+    text-style: bold;
+    color: white;
+}
+
+WorkflowHeader .subtitle {
+    color: $text-muted;
+    text-style: italic;
+}
+
+/* Phase progress bar */
+PhaseProgress {
+    height: 3;
+    background: $surface-lighten-1;
+    border: round $primary-lighten-1;
+    padding: 0 1;
+    margin: 1 0;
+}
+
+PhaseProgress ProgressBar {
+    padding: 0 1;
+}
+
+PhaseProgress ProgressBar > .bar--bar {
+    color: $primary;
+}
+
+PhaseProgress ProgressBar > .bar--complete {
+    color: $success;
+}
+
+/* Agent card styling */
+AgentCard {
+    height: auto;
+    min-height: 5;
+    background: $surface-lighten-1;
+    border: round $primary-lighten-1;
+    margin: 1;
+    padding: 1;
+}
+
+AgentCard.running {
+    border: round $secondary;
+    background: $surface-lighten-2;
+}
+
+AgentCard.completed {
+    border: round $success;
+}
+
+AgentCard.failed {
+    border: round $error;
+}
+
+AgentCard .agent-name {
+    text-style: bold;
+    color: $primary-lighten-1;
+}
+
+AgentCard .agent-model {
+    color: $text-muted;
+    text-style: italic;
+}
+
+AgentCard .agent-status {
+    color: $secondary;
+}
+
+/* Agent log styling */
+AgentLog {
+    height: 100%;
+    background: $surface;
+    border: round $surface-lighten-2;
+    padding: 1;
+}
+
+AgentLog RichLog {
+    scrollbar-background: $surface-lighten-1;
+    scrollbar-color: $primary;
+    scrollbar-color-hover: $primary-lighten-1;
+    scrollbar-color-active: $secondary;
+}
+
+/* Ticket list styling */
+TicketList {
+    height: auto;
+    background: $surface-lighten-1;
+    border: round $accent;
+    margin: 1;
+    padding: 1;
+}
+
+TicketList .ticket-header {
+    text-style: bold;
+    color: $accent;
+    padding-bottom: 1;
+}
+
+TicketList .ticket-item {
+    padding: 0 1;
+}
+
+TicketList .ticket-item.current {
+    background: $surface-lighten-2;
+    border-left: wide $secondary;
+}
+
+TicketList .ticket-id {
+    color: $secondary;
+    text-style: bold;
+}
+
+TicketList .ticket-title {
+    color: $text;
+}
+
+TicketList .ticket-status-pending {
+    color: $text-muted;
+}
+
+TicketList .ticket-status-running {
+    color: $secondary;
+}
+
+TicketList .ticket-status-completed {
+    color: $success;
+}
+
+/* Summary screen styling */
+WorkflowSummary {
+    height: auto;
+    background: $surface-lighten-1;
+    border: double $success;
+    margin: 2;
+    padding: 2;
+}
+
+WorkflowSummary .summary-title {
+    text-style: bold;
+    color: $success;
+    text-align: center;
+    padding-bottom: 1;
+}
+
+WorkflowSummary .summary-stat {
+    padding: 0 2;
+}
+
+WorkflowSummary .summary-stat-label {
+    color: $text-muted;
+}
+
+WorkflowSummary .summary-stat-value {
+    text-style: bold;
+    color: white;
+}
+
+WorkflowSummary .pr-link {
+    color: $secondary;
+    text-style: underline;
+}
+
+/* Tool usage indicator */
+ToolIndicator {
+    height: 1;
+    padding: 0 1;
+}
+
+ToolIndicator .tool-icon {
+    color: $warning;
+}
+
+ToolIndicator .tool-name {
+    color: $text;
+    text-style: bold;
+}
+
+ToolIndicator .tool-detail {
+    color: $text-muted;
+}
+
+/* Animated spinner */
+LoadingIndicator {
+    color: $primary;
+}
+
+/* Buttons */
+Button {
+    background: $primary;
+    color: white;
+    border: none;
+    padding: 0 2;
+    margin: 1;
+}
+
+Button:hover {
+    background: $primary-lighten-1;
+}
+
+Button:focus {
+    background: $secondary;
+}
+
+Button.-success {
+    background: $success;
+}
+
+Button.-warning {
+    background: $warning;
+}
+
+Button.-error {
+    background: $error;
+}
+
+/* Input fields */
+Input {
+    background: $surface-lighten-1;
+    border: round $primary;
+    padding: 0 1;
+}
+
+Input:focus {
+    border: round $secondary;
+}
+
+/* Footer */
+Footer {
+    background: $surface-lighten-1;
+    color: $text-muted;
+}
+
+Footer .footer-key {
+    color: $primary-lighten-1;
+    text-style: bold;
+}
+
+/* Sparkline animation */
+Sparkline {
+    height: 2;
+    margin: 0 1;
+}
+
+Sparkline > .sparkline--min-color {
+    color: $primary-darken-1;
+}
+
+Sparkline > .sparkline--max-color {
+    color: $success;
+}
+
+/* Toast notifications */
+Toast {
+    background: $surface-lighten-2;
+    border: round $primary;
+    padding: 1 2;
+}
+
+Toast.-information {
+    border: round $secondary;
+}
+
+Toast.-success {
+    border: round $success;
+}
+
+Toast.-warning {
+    border: round $warning;
+}
+
+Toast.-error {
+    border: round $error;
+}
+
+/* DataTable styling */
+DataTable {
+    background: $surface;
+}
+
+DataTable > .datatable--header {
+    background: $primary-darken-1;
+    color: white;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: $primary;
+}
+
+DataTable > .datatable--hover {
+    background: $surface-lighten-2;
+}
+
+/* Tree styling for hierarchy */
+Tree {
+    background: $surface;
+    padding: 1;
+}
+
+Tree > .tree--cursor {
+    background: $primary;
+}
+
+Tree > .tree--guides {
+    color: $surface-lighten-2;
+}
+
+Tree > .tree--guides-hover {
+    color: $primary-lighten-1;
+}
+
+/* Placeholder text */
+.placeholder {
+    color: $text-muted;
+    text-style: italic;
+    text-align: center;
+    padding: 2;
+}
+
+/* Gradient text effect simulation */
+.gradient-text {
+    color: $primary;
+}
+
+/* Pulse animation class */
+.pulse {
+    text-style: bold;
+}
